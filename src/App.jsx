@@ -1,24 +1,29 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Home } from "./pages/Home";
-import { ContactPage } from "./pages/ContactPage";
+import './App.css'
+import { ContactForm } from './pages/ContactForm'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Menu } from './components/Menu'
+import { Home } from './pages/Home'
+
+
 
 
 function App() {
+
+
   return (
     <>
-      <Home />
-      <main className="container mt-3">
-        <h1 className="title">MultipageProject</h1>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/contactpage" element={<ContactPage />} />
-          </Routes>
-        </BrowserRouter>
-      </main>
+      <BrowserRouter>
+        <Menu />
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/contact' element={<ContactForm />} />
+          <Route path='/menu' element={<Menu />} />
+        </Routes>
+      </BrowserRouter>
+
     </>
-  );
+  )
 }
 
-export default App;
+export default App

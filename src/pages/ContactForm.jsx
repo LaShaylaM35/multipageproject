@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 
-export const ContactPage = () => {
+export const ContactForm = () => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
   const token = import.meta.env.VITE_TOKEN;
 
@@ -33,7 +33,7 @@ export const ContactPage = () => {
 
 
 
-    const url = `${baseUrl} contactform`;
+    const url = `${baseUrl}contactform`;
     const response = await fetch(url, {
       method: 'POST',
       headers: {
