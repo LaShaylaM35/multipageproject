@@ -4,7 +4,6 @@ import { Home } from "./pages/Home";
 import { ContactPage } from "./pages/ContactPage";
 
 
-
 function App() {
   return (
     <>

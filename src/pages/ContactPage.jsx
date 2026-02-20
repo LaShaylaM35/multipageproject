@@ -1,17 +1,17 @@
-import React , { useState } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 
-function App() {
+export const ContactPage = () => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
   const token = import.meta.env.VITE_TOKEN;
 
-  let name="";
-  let message="";
+  let name = "";
+  let message = "";
 
   const navigate = useNavigate();
 
   const [result, setResult] = useState("")
- 
+
 
   const onChangeMessage = (event) => {
     message = event.target.value;
@@ -22,18 +22,18 @@ function App() {
     name = event.target.value;
   }
 
-  const saveUser = async ()=>{
+  const saveUser = async () => {
 
     event.preventDefault()
 
     let info = {
       name,
       message
-    } 
+    }
 
- 
 
-     const url = `${baseUrl} contactform`;
+
+    const url = `${baseUrl} contactform`;
     const response = await fetch(url, {
       method: 'POST',
       headers: {
@@ -43,17 +43,17 @@ function App() {
       body: JSON.stringify(info)
     });
 
-  if (response.ok) {
-    setResult("User created successfully!")
-    
-  } else {
-    setResult("Error creating user.")
+    if (response.ok) {
+      setResult("User created successfully!")
 
+    } else {
+      setResult("Error creating user.")
+
+
+    }
 
   }
-
-  }
-   return (
+  return (
     <>
 
       <main className="container mt-5">
@@ -70,7 +70,7 @@ function App() {
             <textarea type='text' className="form-control" onChange={onChangeMessage} />
           </div>
 
-         
+
 
           <button className='btn btn-success'>Save</button>
         </form>
@@ -79,6 +79,5 @@ function App() {
       </main>
     </>
   )
-}
 
-export default App
+}
